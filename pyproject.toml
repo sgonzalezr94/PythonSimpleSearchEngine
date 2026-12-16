@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "psse"
+dynamic = ["version"]
+description = "Tiny, zero-dependency BM25 full-text search engine in pure Python."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Sebastian Gonzalez R" }]
+requires-python = ">=3.9"
+keywords = ["search", "search-engine", "bm25", "full-text-search", "inverted-index", "information-retrieval"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Text Processing :: Indexing",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/sgonzalezr94/PythonSimpleSearchEngine"
+Issues = "https://github.com/sgonzalezr94/PythonSimpleSearchEngine/issues"
+
+[tool.setuptools]
+packages = ["psse"]
+
+[tool.setuptools.dynamic]
+version = { attr = "psse.__version__" }

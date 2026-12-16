@@ -1,57 +1,99 @@
-# Python Simple Search Engine (PSSE)
+# PSSE: Python Simple Search Engine
 
-PSSE is a simple light-weight search engine built in Python based on [Okapi BM25](https://en.wikipedia.org/wiki/Okapi_BM25) as the ranking function and an inverted index data structure to map keywords to documents.
+[![CI](https://github.com/sgonzalezr94/PythonSimpleSearchEngine/actions/workflows/ci.yml/badge.svg)](https://github.com/sgonzalezr94/PythonSimpleSearchEngine/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/psse)](https://pypi.org/project/psse/)
+[![Python](https://img.shields.io/pypi/pyversions/psse)](https://pypi.org/project/psse/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+**Full-text search for your Python app in one `pip install`, with no server, no dependencies and no setup.**
+
+PSSE ranks documents with [Okapi BM25](https://en.wikipedia.org/wiki/Okapi_BM25), the same ranking function behind Elasticsearch and Lucene, using an in-memory inverted index. The whole engine is about 150 lines of readable Python you can audit in five minutes.
+
+- 🪶 **Zero dependencies**: pure standard library, Python 3.9+
+- ⚡ **Fast**: about 2 ms per query over 10k documents ([benchmark](#performance))
+- ✅ **Correct**: tested against a textbook BM25 reference implementation
+- 🌍 **Unicode-aware**: accents (`café`, `naïve`) and smart punctuation (`–`, `’`) handled out of the box
+- ✏️ **Mutable**: add, replace and remove documents at any time
+- 💾 **Persistent**: save to and load from plain JSON (never pickle)
+- 🔌 **Pluggable**: bring your own tokenizer for stemming, stopwords or n-grams
+- 🏷️ **Typed**: ships `py.typed`
+
+Good fit for docs search, CLI tools, notebooks, chatbots and RAG prototypes, small web apps, tests, and anything where Elasticsearch is overkill.
 
 ## Installation
-
-You can install it using `pip`.
 
 ```bash
 pip install psse
 ```
 
-## Usage
+## Quickstart
 
 ```python
-# Search engine quick example
+from psse import SearchEngine
 
-from psse.searchengine import SearchEngine
+engine = SearchEngine()
+engine.bulk_index({
+    "angelou": "When I look back, I am so impressed again with the life-giving power of literature.",
+    "walters": "It wasn't until I started reading and found books they wouldn't let us read in school...",
+    "eudora":  "Both reading and writing are experiences – lifelong – in the course of which...",
+})
 
-# Simple test documents dictionary. The documents could be scrapped or gathered in any datastructure you feel comfortable with.
-test_docs = {
-    "www.mayaangelou.com": "When I look back, I am so impressed again with the life-giving power of literature. If I were a young person today, trying to gain a sense of myself in the world, I would do that again by reading, just as I did when I was young.",
-    "www.jhonwalters.com": "It wasn't until I started reading and found books they wouldn't let us read in school that I discovered you could be insane and happy and have a good life without being like everybody else.",
-    "www.eudora.co": "Both reading and writing are experiences – lifelong – in the course of which we who encounter words used in certain ways are persuaded by them to be brought mind and heart within the presence, the power, of the imagination",
-    "www.test.com": "A reader lives a thousand lives before he dies... The man who never reads lives only one",
-}
-documents_tuple_list = [
-    (url, test_docs[url]) for url in test_docs
-]  # SearchEngine indexing works with tuples like (url,content), that's why this conversion was necessary.
+engine.search("reading books")
+# {'walters': 1.35, 'eudora': 0.52}   best match first
 
-engine = SearchEngine()  # Create our Search Engine instance
-engine.bulk_index(documents=documents_tuple_list)  # Indexing documents.
-results = engine.search("reading books")  # Perform our query to our search engine.
-print(
-    results
-)  # {'www.mayaangelou.com': 0.3200279965979123, 'www.jhonwalters.com': 1.5331273738104372, 'www.eudora.co': 0.32435134685528605}
+engine.search("reading books", limit=1)   # top-k only
+```
 
+## API
+
+| Call | What it does |
+|---|---|
+| `SearchEngine(k1=1.5, b=0.75, tokenizer=tokenize)` | Create an engine. `k1` and `b` are the standard BM25 knobs. |
+| `engine.index(doc_id, content)` | Add a document, or replace it if `doc_id` already exists. |
+| `engine.bulk_index(docs)` | Index a `{id: content}` dict or any iterable of `(id, content)` pairs. |
+| `engine.remove(doc_id)` | Remove a document (`KeyError` if missing). |
+| `engine.search(query, limit=None)` | Return `{doc_id: score}` sorted best first. |
+| `engine.save(path)` / `SearchEngine.load(path)` | Persist to JSON and restore. |
+| `len(engine)`, `doc_id in engine`, `engine.documents` | Inspect what's indexed. |
+
+### Custom tokenizer
+
+Any `str -> list[str]` callable works. For example, to drop stopwords:
+
+```python
+from psse import SearchEngine, tokenize
+
+STOP = {"the", "a", "an", "and", "of"}
+engine = SearchEngine(tokenizer=lambda text: [w for w in tokenize(text) if w not in STOP])
+```
+
+Plug in a stemmer such as `nltk.stem.PorterStemmer().stem` the same way.
+
+## Performance
+
+Run it yourself with `python benchmark.py [num_docs]`. Each document has 200 words drawn from a Zipf-distributed vocabulary of 50k words, and each query is 3 words with top-10 results. Measured on a Ryzen 5 5600X running CPython 3.12:
+
+| Documents | Indexing | Query (top-10) |
+|---:|---:|---:|
+| 10,000 | ~11k docs/s | ~2.3 ms |
+| 100,000 | ~8k docs/s | ~33 ms |
+
+PSSE keeps everything in memory. For millions of documents, use a dedicated engine (Tantivy, Meilisearch, Elasticsearch).
+
+## Development
+
+```bash
+python -m unittest discover -s tests
 ```
 
 ## Contributing
 
-Pull requests are welcome. For major changes, please open an issue first
-to discuss what you would like to change.
-
-Please make sure to update tests as appropriate.
-
-## TODO's
-- Include diferent ranking functions.
-- Include adapters for different Cloud providers.
-- Launch PSSE as a Python Package.
+Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change, and please update the tests along with your change.
 
 ## License
 
-[MIT](https://choosealicense.com/licenses/mit/)
+[MIT](LICENSE)
 
 ## Contact
+
 For any type of contact please email me at sebastiang1493@gmail.com
