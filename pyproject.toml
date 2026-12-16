@@ -9,7 +9,7 @@ description = "Tiny, zero-dependency BM25 full-text search engine in pure Python
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Sebastian Gonzalez R" }]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 keywords = ["search", "search-engine", "bm25", "full-text-search", "inverted-index", "information-retrieval"]
 classifiers = [
     "Development Status :: 4 - Beta",
