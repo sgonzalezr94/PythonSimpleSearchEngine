@@ -22,8 +22,22 @@ Good fit for docs search, CLI tools, notebooks, chatbots and RAG prototypes, sma
 
 ## Installation
 
+With [uv](https://docs.astral.sh/uv/) (recommended):
+
+```bash
+uv add psse
+```
+
+Or with pip:
+
 ```bash
 pip install psse
+```
+
+Just want to try it? This needs no project or virtualenv:
+
+```bash
+uvx --with psse python -c "from psse import SearchEngine; print(SearchEngine)"
 ```
 
 ## Quickstart
@@ -71,7 +85,7 @@ Plug in a stemmer such as `nltk.stem.PorterStemmer().stem` the same way.
 
 ## Performance
 
-Run it yourself with `python benchmark.py [num_docs]`. Each document has 200 words drawn from a Zipf-distributed vocabulary of 50k words, and each query is 3 words with top-10 results. Measured on a Ryzen 5 5600X running CPython 3.12:
+Run it yourself with `uv run benchmark.py [num_docs]`. Each document has 200 words drawn from a Zipf-distributed vocabulary of 50k words, and each query is 3 words with top-10 results. Measured on a Ryzen 5 5600X running CPython 3.12:
 
 | Documents | Indexing | Query (top-10) |
 |---:|---:|---:|
@@ -82,9 +96,18 @@ PSSE keeps everything in memory. For millions of documents, use a dedicated engi
 
 ## Development
 
+PSSE uses [uv](https://docs.astral.sh/uv/) for development. uv creates the virtualenv and installs the right Python on first run, so there is no setup step.
+
 ```bash
-python -m unittest discover -s tests
+git clone https://github.com/sgonzalezr94/PythonSimpleSearchEngine.git
+cd PythonSimpleSearchEngine
+uv run python -m unittest discover -s tests       # run the tests
+uv run --python 3.10 python -m unittest discover -s tests   # on a specific Python
+uv run benchmark.py                               # run the benchmark
+uv build                                          # build the sdist and wheel
 ```
+
+Plain `python -m unittest discover -s tests` also works, since PSSE has no dependencies.
 
 ## Contributing
 
