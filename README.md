@@ -109,6 +109,10 @@ uv build                                          # build the sdist and wheel
 
 Plain `python -m unittest discover -s tests` also works, since PSSE has no dependencies.
 
+### Releasing
+
+Bump `__version__` in `psse/__init__.py`, merge, then publish a GitHub release. The *Publish to PyPI* workflow tests, builds and uploads with `uv publish` through PyPI Trusted Publishing, so no API token is stored in the repo.
+
 ## Contributing
 
 Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change, and please update the tests along with your change.
