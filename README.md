@@ -9,6 +9,8 @@
 
 PSSE ranks documents with [Okapi BM25](https://en.wikipedia.org/wiki/Okapi_BM25), the same ranking function behind Elasticsearch and Lucene, using an in-memory inverted index. The whole engine is about 150 lines of readable Python you can audit in five minutes.
 
+![psse searching the Python standard library's docstrings in a REPL](https://raw.githubusercontent.com/sgonzalezr94/PythonSimpleSearchEngine/master/.github/media/demo.gif)
+
 - 🪶 **Zero dependencies**: pure standard library, Python 3.10+
 - ⚡ **Fast**: about 2 ms per query over 10k documents ([benchmark](#performance))
 - ✅ **Correct**: tested against a textbook BM25 reference implementation
