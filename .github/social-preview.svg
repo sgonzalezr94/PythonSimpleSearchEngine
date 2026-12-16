@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <rect width="1280" height="640" fill="#0d1117"/>
+  <rect x="80" y="96" width="72" height="8" rx="4" fill="#3fb950"/>
+
+  <g font-family="DejaVu Sans" fill="#e6edf3">
+    <text x="76" y="220" font-size="128" font-weight="bold" letter-spacing="-4">psse</text>
+    <text x="80" y="292" font-size="28" fill="#8b949e">Python Simple Search Engine</text>
+    <text x="80" y="366" font-size="38" font-weight="bold">Zero-dependency BM25</text>
+    <text x="80" y="412" font-size="38" font-weight="bold">full-text search.</text>
+  </g>
+
+  <g font-family="DejaVu Sans" font-size="20" fill="#e6edf3">
+    <rect x="80" y="448" width="96" height="40" rx="20" fill="#21262d" stroke="#30363d"/>
+    <text x="128" y="475" text-anchor="middle">BM25</text>
+    <rect x="188" y="448" width="110" height="40" rx="20" fill="#21262d" stroke="#30363d"/>
+    <text x="243" y="475" text-anchor="middle">0 deps</text>
+    <rect x="310" y="448" width="156" height="40" rx="20" fill="#21262d" stroke="#30363d"/>
+    <text x="388" y="475" text-anchor="middle">pure Python</text>
+    <rect x="478" y="448" width="164" height="40" rx="20" fill="#21262d" stroke="#30363d"/>
+    <text x="560" y="475" text-anchor="middle">~2 ms/query</text>
+  </g>
+
+  <rect x="696" y="110" width="504" height="400" rx="16" fill="#161b22" stroke="#30363d"/>
+  <circle cx="728" cy="142" r="7" fill="#f85149"/>
+  <circle cx="752" cy="142" r="7" fill="#d29922"/>
+  <circle cx="776" cy="142" r="7" fill="#3fb950"/>
+  <g font-family="DejaVu Sans Mono" font-size="20" fill="#e6edf3">
+    <text x="728" y="206"><tspan fill="#8b949e">$</tspan> uv add psse</text>
+    <text x="728" y="266"><tspan fill="#ff7b72">from</tspan> psse <tspan fill="#ff7b72">import</tspan> SearchEngine</text>
+    <text x="728" y="306">engine = SearchEngine()</text>
+    <text x="728" y="346">engine.bulk_index(docs)</text>
+    <text x="728" y="386">engine.search(<tspan fill="#a5d6ff">"reading books"</tspan>)</text>
+    <text x="728" y="436" fill="#8b949e"># {'walters': 1.35,</text>
+    <text x="728" y="466" fill="#8b949e" xml:space="preserve">#  'eudora': 0.52}</text>
+  </g>
+
+  <text x="80" y="580" font-family="DejaVu Sans" font-size="22" fill="#8b949e">github.com/sgonzalezr94/PythonSimpleSearchEngine</text>
+</svg>
